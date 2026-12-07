@@ -19,6 +19,20 @@ def pedir_variante():
         else:
             print("Opción no válida. Intenta de nuevo.")
 
+def pedir_semilla():
+    """Pide al usuario que ingrese una semilla para el generador de dados.
+    Devuelve un entero, o None si deja el campo vacío (semilla aleatoria).
+    """
+
+    while True:
+        texto = input("Ingresa una semilla (un número entero, o Enter para aleatoria): ").strip()
+        if texto == "":
+            return None
+        elif texto.isdigit():
+            return int(texto)
+        else:
+            print("Entrada no válida. Por favor, ingresa un número entero o deja vacío.")
+
 def describir_accion(accion):
     """Devuelve una descripción de la acción."""
     if accion.pesca is None:
