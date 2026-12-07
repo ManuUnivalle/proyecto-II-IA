@@ -29,3 +29,10 @@ class Estado(NamedTuple):
 class Accion(NamedTuple):
     zona_destino: int
     pesca: Optional[str]  # "anzuelo", "red", "carnada" o None
+
+class Contador:
+    """Cuenta los nodos recorridos por minimax en una decisión. 
+    Se crea uno nuevo en cada turno del PNJ.
+    """
+    def __init__(self):
+        self.nodos = 0
