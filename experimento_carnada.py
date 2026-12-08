@@ -19,7 +19,7 @@ from dado import Dados
 
 
 if not hasattr(ia, "valor_azar"):
-    import provisional_p3  # noqa: F401
+    import provisional_p3 
 
 
 def jugar_partida(dados, cache, usos, partidas_con_carnada):
