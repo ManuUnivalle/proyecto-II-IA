@@ -2,6 +2,11 @@ from modelos import NOMBRES
 from reglas import acciones_legales
 
 def pedir_variante():
+    """
+    Contrato:
+    PRE: consola disponible para input.
+    POST: devuelve "base", "A" o "B" después de una selección válida.
+    """
     """Pide al usuario que elija una variante de juego."""
     print("Elige una variante de juego:")
     print("1. Base")
@@ -23,6 +28,10 @@ def pedir_semilla():
     """Pide al usuario que ingrese una semilla para el generador de dados.
     Devuelve un entero, o None si deja el campo vacío (semilla aleatoria).
     """
+    """Contrato:
+    PRE: consola disponible.
+    POST: devuelve entero o None después de validar la entrada.
+    """
 
     while True:
         texto = input("Ingresa una semilla (un número entero, o Enter para aleatoria): ").strip()
@@ -35,6 +44,10 @@ def pedir_semilla():
 
 def describir_accion(accion):
     """Devuelve una descripción de la acción."""
+    """Contrato:
+    PRE: accion es un modelo Accion válido.
+    POST: devuelve una descripción legible de navegación y pesca.
+    """
     if accion.pesca is None:
         return f"Moverse a {NOMBRES[accion.zona_destino]} sin pescar"
     else:
@@ -43,6 +56,10 @@ def describir_accion(accion):
 
 def pedir_accion(estado):
     """Pide al usuario que elija una acción legal."""
+    """Contrato:
+    PRE: estado tiene al menos una acción legal.
+    POST: devuelve la acción indicada por un número válido de la lista mostrada.
+    """
     acciones = acciones_legales(estado)
 
     for numero, accion in enumerate(acciones, start=1):

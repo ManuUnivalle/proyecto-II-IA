@@ -12,9 +12,19 @@ VECINOS = {
 
 def destinos(zona):
     """Zonas a las que se puede ir desde `zona`: quedarse o un vecino."""
+    """Contrato:
+    PRE: zona es 0..4.
+    POST: devuelve la zona actual seguida de sus vecinas, sin repetir.
+    """
     return (zona,) + VECINOS[zona]
 
 def estado_inicial(variante="base"):
+    """
+    Contrato:
+    PRE: variante pertenece a {"base", "A", "B"}.
+    POST: crea el estado inicial válido; variante A inicia 1 carnada por jugador.
+    Raises: no valida variante: estados desconocidos conservan carnada cero.
+    """
     carnada = (1, 1) if variante == "A" else (0, 0)
     return Estado(
         pos=(PUERTO, PUERTO),
@@ -28,10 +38,19 @@ def estado_inicial(variante="base"):
 
 def jugador_en_turno(estado):
     """Empieza la persona: turnos pares = persona, impares = PNJ."""
+    """Contrato:
+    PRE: estado.turno es entero entre 0 y 5.
+    POST: devuelve PERSONA en turnos pares y PNJ en turnos impares.
+    """
     return PERSONA if estado.turno % 2 == 0 else PNJ
 
 def acciones_legales(estado):
     """Lista de acciones legales del jugador que tiene el turno."""
+    """Contrato:
+    PRE: estado es válido y turno < 6.
+    POST: devuelve todas las acciones navegables y legalmente pescables,
+          sin incluir pesca en Puerto ni en zonas sin peces.
+    """
     acciones = []
     jugador = jugador_en_turno(estado)
     zona_actual = estado.pos[jugador]
@@ -53,6 +72,10 @@ def acciones_legales(estado):
 
 def mover(estado, accion):
     """Mueve al jugador de la posición actual a la posición destino."""
+    """Contrato:
+    PRE: accion.zona_destino pertenece a destinos(zona_actual).
+    POST: devuelve un estado con solo la posición del jugador actual cambiada.
+    """
     jugador = jugador_en_turno(estado)
     if jugador == PERSONA:
         pos = (accion.zona_destino, estado.pos[PNJ])

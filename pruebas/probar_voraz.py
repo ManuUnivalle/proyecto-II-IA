@@ -1,4 +1,9 @@
+import os
 import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
 from modelos import Accion
 from reglas import estado_inicial, acciones_legales
 from pnj_comparacion import puntos_esperados, elegir_voraz, elegir_aleatorio

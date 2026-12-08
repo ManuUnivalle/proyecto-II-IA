@@ -35,4 +35,10 @@ class Contador:
     Se crea uno nuevo en cada turno del PNJ.
     """
     def __init__(self):
+        """
+        Contrato:
+        PRE: se crea antes de una decisión minimax.
+        POST: nodos comienza en 0 y cache comienza vacía.
+        """
         self.nodos = 0
+        self.cache = {}
