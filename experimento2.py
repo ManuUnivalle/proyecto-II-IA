@@ -17,9 +17,8 @@ from reglas import estado_inicial
 from pesca import resultados
 from dado import Dados
 
-# Mientras no exista la parte de la Persona 3, se usa el reemplazo provisional.
 if not hasattr(ia, "valor_azar"):
-    import provisional_p3  # noqa: F401
+    import provisional_p3 
 
 
 def jugar_partida(variante, dados, cache):
