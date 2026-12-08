@@ -1,13 +1,11 @@
-import time
-
 from dado import Dados
-from ia import mejor_accion
 from interfaz import pedir_accion, pedir_semilla, pedir_variante
-from modelos import NOMBRES, PERSONA, PNJ, TOTAL_TURNOS, Contador
+from modelos import NOMBRES, PERSONA, PNJ, TOTAL_TURNOS
 from pnj_comparacion import elegir_aleatorio, elegir_voraz
 from pesca import resultados
 from reglas import acciones_legales, estado_inicial, jugador_en_turno
-from salida_pnj import imprimir_estado, imprimir_turno_pnj
+from salida_pnj import imprimir_estado
+from turno_pnj import turno_del_pnj
 
 
 def describir_resolucion(estado_antes, accion, estado_resultante):
@@ -68,11 +66,7 @@ def ejecutar_partida(variante, dados, contra="humano"):
             else:
                 raise ValueError("Tipo de persona simulada no reconocido")
         else:
-            contador = Contador()
-            inicio = time.perf_counter()
-            pares, accion = mejor_accion(estado, contador)
-            tiempo = time.perf_counter() - inicio
-            imprimir_turno_pnj(pares, accion, contador.nodos, tiempo)
+            accion = turno_del_pnj(estado)
 
         consecuencias = resultados(estado, accion)
         estado_anterior = estado

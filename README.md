@@ -35,3 +35,15 @@ python experimentos.py 3
 ```
 
 Los datos finales consolidados aparecen en `informe_resultados.md`.
+
+En la rama de Sáenz también están disponibles estos ejecutables específicos:
+
+```powershell
+python experimento2.py base 10000 1
+python experimento_carnada.py 10000 1
+python pruebas/probar_turno_pnj.py
+```
+
+`experimento2.py` acepta `base`, `A` o `B`; el segundo argumento es el número de
+partidas y el tercero la semilla. `experimento_carnada.py` recibe número de partidas
+y semilla.
